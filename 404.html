@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Elsewhere · page not found</title><meta name="robots" content="noindex">
 <script>
   // Short profile links: /@handle (and /@handle/page) open that Elsewhere profile.
-  var m = /^/@([a-z0-9_.]{3,30})(?:/([a-z0-9-]{1,30}))?/?$/i.exec(location.pathname)
+  var m = /^[/]@([a-z0-9_.]{3,30})(?:[/]([a-z0-9-]{1,30}))?[/]?$/i.exec(location.pathname)
   if (m) location.replace('/profile.html?u=' + encodeURIComponent(m[1].toLowerCase()) + (m[2] ? '&p=' + encodeURIComponent(m[2].toLowerCase()) : ''))
 </script></head>
 <body style="font: 16px 'Segoe UI', Tahoma, sans-serif; background: #2f8fe0; color: #fff; text-align: center; padding: 60px 16px">
