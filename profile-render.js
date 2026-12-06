@@ -10,6 +10,8 @@ export const DESIGN_WIDTH = 960;
 export const MODULES = ['identity', 'about', 'interests', 'music', 'links', 'friends', 'bulletins', 'guestbook', 'counter', 'poll', 'webring'];
 export const ELEMENT_KINDS = ['heading', 'text', 'image', 'button', 'divider', 'shape', 'module', 'code', 'nav', 'widget'];
 /** Custom HTML/CSS/JS runs only here: a page on a separate origin, loaded in an opaque-origin sandbox. */
+// Stays on the old CyberStudios site on purpose: people's custom code must run on a different origin
+// from elsewhereos.online, where Elsewhere sign-ins live.
 export const CODE_SANDBOX_URL = 'https://cyberthreed.github.io/CyberStudios/elsewhere/sandbox.html';
 export const CODE_LIMIT = 60000;
 export const ANIMATIONS = ['none', 'float', 'pulse', 'wiggle', 'spin', 'glow'];
@@ -814,7 +816,7 @@ export function renderDesignPage(host, data, actions) {
 // the saved profile is never changed. Cover becomes the home page (any old home moves to its own page),
 // and pages the profile already has with the same name are left alone.
 export const STUDIO_PROFILE = 'cyberthreed';
-export const STUDIO_PAGE_PICTURES = 'https://cyberthreed.github.io/CyberStudios/elsewhere/studio-pages/';
+export const STUDIO_PAGE_PICTURES = 'https://elsewhereos.online/studio-pages/';
 // Each studio page brings its own background and top-bar colors, matched to that page's design.
 const STUDIO_SKINS = {
     home: { bg: '#050605', pattern: 'steel', accent: '#6ff0f2', ink: '#d8e8d0', rail: 'steel' },
