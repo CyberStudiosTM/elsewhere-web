@@ -1,0 +1,231 @@
+/* Elsewhere Profiles renderer styles (shared by the app and the public web page).
+   .ep-rail is Elsewhere's protected chrome (Elsewhaero); everything inside .ep-page belongs to the creator's theme. */
+.ep-host { min-height: 100%; background: #dfeefb; }
+.ep-rail { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; padding: 6px 12px; color: #fff; font: 12px "Segoe UI", Tahoma, sans-serif; text-shadow: 0 1px 2px #003071; background: linear-gradient(to bottom, #7bc7ff 0%, #2388ed 9%, #095bd0 29%, #003da5 64%, #1267d6 87%, #6eb8fb 100%); border-bottom: 1px solid #063e97; }
+.ep-rail-logo { font-size: 16px; }
+.ep-rail-name { display: grid; line-height: 1.15; min-width: 0; }
+.ep-rail-name strong { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ep-rail-name small { opacity: .85; }
+.ep-rail-actions { margin-left: auto; display: flex; flex-wrap: wrap; gap: 6px; }
+.ep-rail-actions button { padding: 4px 11px; border: 1px solid #bfe2ff; border-radius: 12px; color: #fff; font: inherit; font-weight: bold; text-shadow: 0 1px #164583; cursor: pointer; background: linear-gradient(#ffffff55, #ffffff22); }
+.ep-rail-actions button.is-primary { border-color: #d4ffb8; background: linear-gradient(#b6f28c 0%, #62c23d 50%, #3a9a1f 100%); }
+.ep-rail-actions button:hover { filter: brightness(1.08); }
+.ep-rail-actions button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.ep-page { --ep-radius: 4px; min-height: 100%; padding: 16px; box-sizing: border-box; color: var(--ep-ink); font: 13px/1.5 var(--ep-font); background-color: var(--ep-bg); }
+.ep-page * { box-sizing: border-box; }
+.ep-pattern-stars { background-image: radial-gradient(circle at 20% 30%, #ffffffaa 0 1.5px, transparent 2px), radial-gradient(circle at 70% 60%, #ffffff88 0 1px, transparent 1.5px), radial-gradient(circle at 45% 85%, #ffffff99 0 1.2px, transparent 1.8px); background-size: 90px 90px, 130px 130px, 70px 70px; }
+.ep-pattern-hearts { background-image: radial-gradient(circle at 30% 30%, #ffffff55 0 4px, transparent 4.5px), radial-gradient(circle at 70% 30%, #ffffff55 0 4px, transparent 4.5px); background-size: 40px 40px; }
+.ep-pattern-grid { background-image: linear-gradient(#ffffff40 1px, transparent 1px), linear-gradient(90deg, #ffffff40 1px, transparent 1px); background-size: 22px 22px; }
+.ep-pattern-halftone { background-image: radial-gradient(circle, #ff2e9340 0 1.4px, transparent 1.8px), radial-gradient(circle at 50% 40%, #3a0d2a, transparent 75%); background-size: 9px 9px, 100% 100%; background-attachment: scroll, fixed; }
+.ep-pattern-dots { background-image: radial-gradient(#ffffff66 1.6px, transparent 2px); background-size: 18px 18px; }
+.ep-pattern-checker { background-image: conic-gradient(#ffffff33 25%, transparent 0 50%, #ffffff33 0 75%, transparent 0); background-size: 32px 32px; }
+.ep-pattern-stripes { background-image: repeating-linear-gradient(45deg, #ffffff30 0 10px, transparent 10px 20px); }
+.ep-pattern-sparkles { background-image: radial-gradient(ellipse 30% 8% at 18% 12%, #ffffffcc 0 40%, transparent 70%), radial-gradient(ellipse 26% 7% at 78% 8%, #ffffffaa 0 40%, transparent 70%), radial-gradient(circle at 10% 60%, transparent 0 12px, #ffffff80 13px 15px, transparent 16px), radial-gradient(circle at 90% 75%, transparent 0 9px, #ffffff70 10px 11px, transparent 12px); background-attachment: fixed; }
+
+.ep-banner { display: block; width: 100%; max-height: 220px; object-fit: cover; margin: 0 auto 12px; border-radius: var(--ep-radius); }
+.ep-draft-note { margin: 0 0 12px; padding: 6px 10px; border: 1px dashed var(--ep-accent); border-radius: 6px; background: #fff8; font-size: 12px; }
+.ep-box { margin: 0 0 12px; padding: 0 0 10px; border: 1px solid color-mix(in srgb, var(--ep-heading) 55%, transparent); border-radius: var(--ep-radius); background: var(--ep-panel); overflow: hidden; }
+.ep-box > :not(.ep-box-title) { margin-left: 12px; margin-right: 12px; }
+.ep-box-title { margin: 0 0 8px; padding: 4px 10px; color: #fff; font-size: 13px; font-weight: bold; background: var(--ep-heading); }
+.ep-text p { margin: 0 0 8px; overflow-wrap: anywhere; }
+.ep-empty, .ep-note { margin: 4px 0; opacity: .75; font-size: 12px; }
+.ep-identity { display: flex; gap: 12px; align-items: flex-start; padding: 12px; }
+.ep-identity > * { margin: 0 !important; }
+.ep-avatar { width: 120px; height: 120px; flex: 0 0 120px; object-fit: cover; border: 2px solid var(--ep-heading); border-radius: var(--ep-radius); background: #fff; }
+.ep-avatar-blank { display: grid; place-items: center; color: #fff; font-size: 36px; font-weight: bold; background: var(--ep-heading); }
+.ep-identity-text { min-width: 0; }
+.ep-name { margin: 0 0 4px; color: var(--ep-heading); font-size: 22px; line-height: 1.2; overflow-wrap: anywhere; }
+.ep-headline { margin: 0 0 6px; font-style: italic; }
+.ep-mood, .ep-status { margin: 0 0 3px; font-size: 12px; }
+.ep-handle { margin: 6px 0 0; opacity: .7; font-size: 12px; }
+.ep-interests { width: calc(100% - 24px); border-collapse: collapse; }
+.ep-interests th { width: 32%; padding: 5px 8px; text-align: left; vertical-align: top; color: #fff; font-size: 12px; background: color-mix(in srgb, var(--ep-heading) 75%, #fff); border-bottom: 1px solid var(--ep-panel); }
+.ep-interests td { padding: 5px 8px; vertical-align: top; overflow-wrap: anywhere; background: color-mix(in srgb, var(--ep-heading) 10%, var(--ep-panel)); border-bottom: 1px solid var(--ep-panel); }
+.ep-track { margin: 0 0 8px; font-weight: bold; }
+.ep-track small { font-weight: normal; opacity: .8; }
+.ep-button { display: inline-block; padding: 4px 12px; border: 1px solid color-mix(in srgb, var(--ep-accent) 70%, #000); border-radius: 4px; color: #fff; font: inherit; font-weight: bold; text-decoration: none; cursor: pointer; background: var(--ep-accent); }
+.ep-button:disabled { opacity: .6; cursor: default; }
+.ep-link-button { margin-left: auto; padding: 0; border: 0; color: var(--ep-accent); font: inherit; font-size: 11px; text-decoration: underline; cursor: pointer; background: none; }
+.ep-links { margin: 0; padding-left: 18px; }
+.ep-links a, .ep-text a { color: var(--ep-accent); }
+.ep-friend-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 10px; }
+.ep-friend { display: grid; justify-items: center; gap: 2px; padding: 4px; color: var(--ep-heading); text-align: center; text-decoration: none; font-size: 12px; overflow-wrap: anywhere; }
+.ep-friend:hover span:not(.ep-friend-pic) { text-decoration: underline; }
+.ep-friend small { opacity: .7; font-size: 10px; }
+.ep-friend-pic { display: grid; place-items: center; width: 64px; height: 64px; border: 2px solid var(--ep-heading); border-radius: var(--ep-radius); color: #fff; font-weight: bold; font-size: 20px; background: color-mix(in srgb, var(--ep-heading) 80%, #fff); }
+.ep-guestbook-box .ep-friend { display: inline-flex; gap: 6px; align-items: center; padding: 0; font-weight: bold; }
+.ep-guestbook-box .ep-friend-pic { width: 26px; height: 26px; font-size: 11px; }
+.ep-guestbook, .ep-bulletins { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ep-guestbook li, .ep-bulletins li { padding: 8px; border-radius: 6px; background: color-mix(in srgb, var(--ep-heading) 8%, var(--ep-panel)); }
+.ep-entry-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.ep-entry-head time, .ep-bulletins time { font-size: 11px; opacity: .7; }
+.ep-compose { display: grid; gap: 6px; margin-bottom: 10px; }
+.ep-compose textarea { width: 100%; padding: 7px; border: 1px solid color-mix(in srgb, var(--ep-heading) 50%, transparent); border-radius: 6px; color: var(--ep-ink); font: inherit; background: #fff; resize: vertical; }
+.ep-compose-row { display: flex; align-items: center; gap: 8px; }
+.ep-compose-row .ep-note { flex: 1; color: #b3261e; opacity: 1; }
+
+/* Classic Profile: two-column homepage */
+.ep-layout-classic { --ep-radius: 0; }
+.ep-layout-classic .ep-columns { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); gap: 14px; max-width: 980px; margin: 0 auto; }
+/* Elsewhere Original: glossy modular panels */
+.ep-layout-original { --ep-radius: 14px; }
+.ep-layout-original .ep-modules { columns: 2 320px; column-gap: 14px; max-width: 1040px; margin: 0 auto; }
+.ep-layout-original .ep-box { break-inside: avoid; box-shadow: 0 6px 18px #0b2a4a22, inset 0 1px 0 #fff; border-color: #ffffffcc; }
+.ep-layout-original .ep-box-title { color: var(--ep-heading); text-shadow: 0 1px 0 #fff; background: linear-gradient(180deg, #ffffffee 0%, color-mix(in srgb, var(--ep-heading) 18%, #fff) 50%, color-mix(in srgb, var(--ep-heading) 30%, #fff) 52%, #ffffffcc 100%); border-bottom: 1px solid #ffffffaa; }
+.ep-layout-original .ep-button { border-radius: 12px; background: linear-gradient(180deg, color-mix(in srgb, var(--ep-accent) 55%, #fff) 0%, var(--ep-accent) 50%, color-mix(in srgb, var(--ep-accent) 80%, #000) 100%); }
+
+.ep-state { display: grid; justify-items: center; gap: 6px; padding: 60px 20px; text-align: center; color: #0b2a4a; font: 14px "Segoe UI", Tahoma, sans-serif; }
+.ep-state h1 { margin: 0; font-size: 22px; }
+.ep-lock { font-size: 40px; }
+
+@media (max-width: 720px) {
+  .ep-layout-classic .ep-columns { grid-template-columns: 1fr; }
+  .ep-identity { flex-direction: column; align-items: center; text-align: center; }
+  .ep-page { padding: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .ep-page, .ep-page * { animation: none !important; transition: none !important; background-attachment: scroll !important; } }
+
+/* ---------- Elsewhaero polish (2026-11-25) ---------- */
+/* The "elsewhaero" background: Elsewhere's glossy sky world (sun rays, clouds, bubbles, hills). */
+.ep-pattern-elsewhaero {
+  background-color: #7cc9f3;
+  background-image:
+    radial-gradient(ellipse 120% 38% at 50% 108%, #7fd34f 0 40%, #4fae2c 58%, transparent 60%),
+    radial-gradient(ellipse 70% 30% at 12% 100%, #9be86a 0 45%, #5cb83a 62%, transparent 64%),
+    radial-gradient(ellipse 70% 30% at 92% 102%, #8ee05c 0 45%, #55b232 62%, transparent 64%),
+    radial-gradient(ellipse 26% 8% at 18% 14%, #ffffffee 0 40%, transparent 72%),
+    radial-gradient(ellipse 24% 7% at 76% 10%, #ffffffe6 0 40%, transparent 72%),
+    radial-gradient(circle at 8% 52%, transparent 0 16px, #ffffff8c 17px 19px, transparent 20px),
+    radial-gradient(circle at 93% 40%, transparent 0 11px, #ffffff80 12px 13.5px, transparent 14.5px),
+    radial-gradient(circle at 84% 70%, transparent 0 22px, #ffffff66 23px 25px, transparent 26px),
+    radial-gradient(circle at 88% 4%, #fffbe0 0 3%, #fff6c466 9%, transparent 26%),
+    repeating-conic-gradient(from 200deg at 88% 4%, #ffffff1c 0 4deg, transparent 4deg 13deg),
+    linear-gradient(180deg, #1f86df 0%, #5bb8ef 38%, #a9e0fb 70%, #e6f8ff 100%);
+  background-attachment: fixed;
+  padding-bottom: 120px;
+}
+/* Protected rail: glossier glass. */
+.ep-rail { background: linear-gradient(180deg, #8fd3ff 0%, #2d8ff0 46%, #0b5fd0 54%, #2f86e6 100%); box-shadow: inset 0 1px 0 #ffffffaa, 0 2px 10px #0b2a4a33; border-bottom: 0; }
+.ep-rail-actions button { border-radius: 14px; }
+
+/* Elsewhere Original: frosted glass panels, glossy pill headers, glass avatar frame. */
+.ep-layout-original .ep-box { border: 1px solid #ffffffe6; border-radius: 18px; background: color-mix(in srgb, var(--ep-panel) 82%, transparent); box-shadow: 0 10px 28px #0b2a4a2e, inset 0 1px 0 #ffffff; }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ep-layout-original .ep-box { -webkit-backdrop-filter: blur(12px) saturate(1.25); backdrop-filter: blur(12px) saturate(1.25); }
+}
+.ep-layout-original .ep-box-title { margin: 8px 10px 10px; padding: 5px 14px; border: 1px solid #ffffffcc; border-radius: 14px; font-size: 13px; color: var(--ep-heading); text-shadow: 0 1px 0 #fff;
+  background: linear-gradient(180deg, #ffffff 0%, color-mix(in srgb, var(--ep-heading) 14%, #fff) 48%, color-mix(in srgb, var(--ep-heading) 26%, #fff) 52%, #ffffffdd 100%); box-shadow: inset 0 1px 0 #fff, 0 2px 6px #0b2a4a1a; }
+.ep-layout-original .ep-identity { padding: 16px; }
+.ep-layout-original .ep-avatar { border: 3px solid #ffffff; border-radius: 22px; box-shadow: 0 6px 16px #0b2a4a40, 0 0 0 1px #9fd3f4; }
+.ep-layout-original .ep-name { font-size: 26px; text-shadow: 0 1px 0 #fff; }
+.ep-layout-original .ep-friend-pic { border: 2px solid #fff; border-radius: 18px; box-shadow: 0 4px 10px #0b2a4a33; background: linear-gradient(180deg, color-mix(in srgb, var(--ep-heading) 55%, #fff), var(--ep-heading)); }
+.ep-layout-original .ep-guestbook li, .ep-layout-original .ep-bulletins li { border: 1px solid #ffffffcc; border-radius: 14px; background: #ffffffb3; }
+.ep-layout-original .ep-interests th { border-radius: 8px 0 0 8px; background: linear-gradient(180deg, color-mix(in srgb, var(--ep-heading) 70%, #fff), var(--ep-heading)); }
+.ep-layout-original .ep-compose textarea { border-radius: 12px; }
+
+/* Classic Profile: same familiar two columns, with glossy title bars and softer corners. */
+.ep-layout-classic { --ep-radius: 8px; }
+.ep-layout-classic .ep-box { box-shadow: 0 4px 14px #16233a1f; }
+.ep-layout-classic .ep-box-title { background: linear-gradient(180deg, color-mix(in srgb, var(--ep-heading) 55%, #fff) 0%, var(--ep-heading) 50%, color-mix(in srgb, var(--ep-heading) 80%, #000) 52%, var(--ep-heading) 100%); text-shadow: 0 1px 1px #0005; box-shadow: inset 0 1px 0 #ffffff88; }
+.ep-layout-classic .ep-button { border-radius: 14px; background: linear-gradient(180deg, color-mix(in srgb, var(--ep-accent) 55%, #fff) 0%, var(--ep-accent) 50%, color-mix(in srgb, var(--ep-accent) 82%, #000) 100%); }
+.ep-layout-classic .ep-avatar, .ep-layout-classic .ep-friend-pic { border-radius: 10px; }
+@media (prefers-reduced-motion: reduce) { .ep-pattern-elsewhaero { background-attachment: scroll; } }
+
+/* The real Elsewhere desktop wallpaper (the host sets --ep-scene-image); the drawn sky above is the fallback. */
+.ep-pattern-elsewhaero { background: var(--ep-scene-image, none) center / cover no-repeat fixed, linear-gradient(180deg, #1f86df 0%, #5bb8ef 38%, #a9e0fb 70%, #e6f8ff 100%); }
+@media (max-width: 700px) { .ep-pattern-elsewhaero { background-attachment: scroll; } }
+
+/* ---------- Visual Designer pages ---------- */
+.ep-host { container-type: inline-size; }
+.ep-layout-designer { padding: 16px 0 40px; overflow-x: auto; }
+.ep-canvas { position: relative; width: 960px; margin: 0 auto; }
+.ep-el { position: absolute; transform: rotate(var(--ep-rot, 0deg)); }
+.ep-el-body { width: 100%; height: 100%; overflow: hidden; }
+.ep-el-module > .ep-el-body { margin: 0; overflow: auto; }
+.ep-el-heading { margin: 0; color: var(--ep-heading); font-size: 32px; line-height: 1.15; overflow-wrap: anywhere; }
+.ep-el-text .ep-text p { margin: 0 0 .6em; overflow-wrap: anywhere; }
+.ep-el-text .ep-el-body, .ep-el-heading { color: inherit; }
+.ep-el-link { display: block; width: 100%; height: 100%; color: inherit; text-decoration: none; }
+.ep-el-img { display: block; width: 100%; height: 100%; }
+.ep-el-empty { display: grid; place-items: center; color: #6a86a8; background: repeating-linear-gradient(45deg, #ffffff99 0 10px, #dbe9f899 10px 20px); }
+.ep-el-button { display: flex; align-items: center; justify-content: center; padding: 0 14px; border-radius: 18px; color: #fff; font-weight: bold; text-decoration: none; background: var(--ep-accent); }
+.ep-el-divider { margin: 0; border: 0; height: 100%; background: var(--ep-line, var(--ep-accent)); border-radius: 99px; }
+.ep-el-shape { background: var(--ep-panel); background-size: cover; background-position: center; }
+.ep-anim-float { animation: ep-float 4s ease-in-out infinite; }
+.ep-anim-pulse { animation: ep-pulse 2.4s ease-in-out infinite; }
+.ep-anim-wiggle { animation: ep-wiggle 1.6s ease-in-out infinite; }
+.ep-anim-spin { animation: ep-spin 8s linear infinite; }
+.ep-anim-glow { animation: ep-glow 2.6s ease-in-out infinite; }
+@keyframes ep-float { 50% { transform: rotate(var(--ep-rot, 0deg)) translateY(-8px); } }
+@keyframes ep-pulse { 50% { transform: rotate(var(--ep-rot, 0deg)) scale(1.04); } }
+@keyframes ep-wiggle { 25% { transform: rotate(calc(var(--ep-rot, 0deg) - 3deg)); } 75% { transform: rotate(calc(var(--ep-rot, 0deg) + 3deg)); } }
+@keyframes ep-spin { to { transform: rotate(calc(var(--ep-rot, 0deg) + 360deg)); } }
+@keyframes ep-glow { 50% { filter: drop-shadow(0 0 10px #ffffffcc) drop-shadow(0 0 18px var(--ep-accent)); } }
+.ep-canvas.is-editing .ep-el.is-hidden { opacity: .25; }
+.ep-canvas.is-editing a { pointer-events: none; }
+/* Narrow screens: one readable column in top-to-bottom order (desktop positions are ignored). */
+@container (max-width: 760px) {
+  .ep-layout-designer { padding: 10px; }
+  .ep-canvas.ep-adapt-reflow { display: flex; flex-direction: column; gap: 10px; width: 100%; height: auto !important; }
+  .ep-adapt-reflow .ep-el { position: static; width: auto !important; max-width: 100%; height: auto !important; min-height: 0; transform: none; animation: none; }
+  .ep-adapt-reflow .ep-el-body { height: auto; }
+  .ep-adapt-reflow .ep-el-image .ep-el-img, .ep-adapt-reflow .ep-el-shape { height: auto; min-height: 120px; aspect-ratio: 4 / 3; }
+  .ep-adapt-reflow .ep-el-divider { height: 4px; }
+  .ep-adapt-reflow .ep-el-button { min-height: 40px; }
+  .ep-hide-mobile { display: none !important; }
+  .ep-el-nav { height: auto; }
+}
+.ep-scale-frame { width: 100%; max-width: 960px; margin: 0 auto; overflow: hidden; }
+.ep-scale-frame > .ep-canvas { transform-origin: 0 0; margin: 0; }
+.ep-start-hidden { display: none; }
+.ep-el[hidden] { display: none !important; }
+.ep-interactive { cursor: pointer; }
+.ep-interactive:focus-visible { outline: 3px solid var(--ep-accent); outline-offset: 2px; }
+.ep-el-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; height: 100%; padding: 6px; }
+.ep-el-nav a { padding: 6px 14px; border-radius: 999px; color: var(--ep-heading); font-weight: bold; text-decoration: none; background: color-mix(in srgb, var(--ep-panel) 85%, transparent); border: 1px solid color-mix(in srgb, var(--ep-heading) 40%, transparent); }
+.ep-el-nav a[aria-current="page"] { color: #fff; background: var(--ep-accent); border-color: var(--ep-accent); }
+.ep-el-code { display: block; width: 100%; height: 100%; border: 0; background: transparent; }
+@container (max-width: 760px) { .ep-el-code { min-height: 260px; } }
+
+/* Native widgets */
+.ep-counter { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 10px; }
+.ep-counter-digits { padding: 3px 8px; border-radius: 4px; color: #39ff14; font: bold 20px "Lucida Console", "Courier New", monospace; letter-spacing: 3px; background: #0b0b14; box-shadow: inset 0 0 6px #000; }
+.ep-poll { display: grid; gap: 6px; padding: 8px 10px; }
+.ep-poll-row { position: relative; display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 4px 10px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--ep-accent) 50%, transparent); border-radius: 10px; color: var(--ep-ink); font: inherit; text-align: left; background: var(--ep-panel); cursor: pointer; }
+.ep-poll-row:disabled { cursor: default; }
+.ep-poll-row.is-mine { border-color: var(--ep-accent); font-weight: bold; }
+.ep-poll-fill { position: absolute; inset: 0 auto 0 0; background: color-mix(in srgb, var(--ep-accent) 25%, transparent); transition: width .4s; }
+.ep-poll-label { position: relative; flex: 1; }
+.ep-poll-pct { position: relative; font-size: 12px; }
+
+.ep-sprite { background-repeat: no-repeat; image-rendering: pixelated; }
+
+.ep-webring { display: grid; gap: 4px; padding: 8px 10px; text-align: center; }
+.ep-webring-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.ep-webring-nav a { color: var(--ep-accent); font-weight: bold; }
+.ep-webring-off { opacity: .5; }
+
+/* Studio profile (@cyberthreed): the top bar and background follow each campaign page. */
+.ep-pattern-phosphor { background-image: repeating-linear-gradient(0deg, #9df07a14 0 1px, transparent 1px 4px), radial-gradient(circle at 50% 40%, #0f2a0c, transparent 75%); background-attachment: scroll, fixed; }
+.ep-pattern-steel { background-image: radial-gradient(circle, #6ff0f222 0 1px, transparent 1.5px), radial-gradient(circle at 50% 35%, #1a2630, transparent 75%); background-size: 6px 6px, 100% 100%; background-attachment: scroll, fixed; }
+.ep-pattern-graveyard { background-image: radial-gradient(circle, #c8ffe014 0 1.2px, transparent 1.6px), radial-gradient(circle at 50% 30%, #1d2421, transparent 75%); background-size: 12px 12px, 100% 100%; background-attachment: scroll, fixed; }
+.ep-host[data-studio-skin] .ep-rail { box-shadow: inset 0 1px 0 #ffffff55, 0 2px 10px #0008; border-bottom: 1px solid #000; }
+.ep-host[data-studio-skin] .ep-rail-actions button { border-color: #ffffff66; text-shadow: 0 1px #0008; }
+.ep-host[data-studio-skin=pink] .ep-rail { background: linear-gradient(180deg, #ffb3dd 0%, #f0479f 46%, #cc137a 54%, #ef5aa8 100%); text-shadow: 0 1px 2px #5c0634; }
+.ep-host[data-studio-skin=pink] .ep-rail-actions button.is-primary { border-color: #ffe0f1; background: linear-gradient(#ffe0f1 0%, #ff8fcf 50%, #e8459f 100%); color: #5c0634; text-shadow: none; }
+.ep-host[data-studio-skin=steel] .ep-rail { background: linear-gradient(180deg, #8a9099 0%, #3a3f46 46%, #15181c 54%, #2c3138 100%); color: #e9ebef; }
+.ep-host[data-studio-skin=steel] .ep-rail-actions button.is-primary { border-color: #b9fbfc; background: linear-gradient(#c9fdfe 0%, #6ff0f2 50%, #1fa7b0 100%); color: #04282b; text-shadow: none; }
+.ep-host[data-studio-skin=phosphor] .ep-rail { background: linear-gradient(180deg, #2f5a26 0%, #13290f 46%, #071206 54%, #12260e 100%); color: #9df07a; text-shadow: 0 0 6px #3cff2a88; }
+.ep-host[data-studio-skin=phosphor] .ep-rail-actions button { color: #d9ffcc; }
+.ep-host[data-studio-skin=phosphor] .ep-rail-actions button.is-primary { border-color: #d9ffcc; background: linear-gradient(#d9ffcc 0%, #9df07a 50%, #3c8f2a 100%); color: #072006; text-shadow: none; }
+.ep-host[data-studio-skin=graveyard] .ep-rail { background: linear-gradient(180deg, #4a4f4c 0%, #222624 46%, #0a0c0b 54%, #1b1f1d 100%); color: #c8ffe0; }
+.ep-host[data-studio-skin=graveyard] .ep-rail-actions button.is-primary { border-color: #ffc2cb; background: linear-gradient(#ffc2cb 0%, #ff6a7f 50%, #b8283e 100%); color: #2a0008; text-shadow: none; }
+.ep-host[data-studio-skin=red] .ep-rail { background: linear-gradient(180deg, #ff5a5a 0%, #b30000 46%, #5c0000 54%, #8f0a0a 100%); text-shadow: 0 1px 2px #2a0000; }
+.ep-host[data-studio-skin=red] .ep-rail-actions button.is-primary { border-color: #ffd0d0; background: linear-gradient(#ffe0e0 0%, #ff6a6a 50%, #b30000 100%); color: #2a0000; text-shadow: none; }
+.ep-host[data-studio-skin=sepia] .ep-rail { background: linear-gradient(180deg, #8a7458 0%, #4a3c2a 46%, #241c12 54%, #3a2f20 100%); color: #efe2c8; }
+.ep-host[data-studio-skin=sepia] .ep-rail-actions button.is-primary { border-color: #f3e3c3; background: linear-gradient(#f3e3c3 0%, #c9a46a 50%, #7a5a2a 100%); color: #241c12; text-shadow: none; }
+.ep-host[data-studio-skin=burgundy] .ep-rail { background: linear-gradient(180deg, #a14b5b 0%, #5e1a28 46%, #2e0910 54%, #4a1420 100%); color: #f3e4e6; }
+.ep-host[data-studio-skin=burgundy] .ep-rail-actions button.is-primary { border-color: #f6d4da; background: linear-gradient(#f6d4da 0%, #c44a5e 50%, #6e1a2a 100%); color: #2e0910; text-shadow: none; }
+.ep-host[data-studio-skin=neon] .ep-rail { background: linear-gradient(180deg, #2a2a2a 0%, #111 46%, #000 54%, #141414 100%); color: #ff5fb0; border-bottom: 2px solid #b6f01e; text-shadow: 0 0 6px #ff2e9388; }
+.ep-host[data-studio-skin=neon] .ep-rail-actions button.is-primary { border-color: #e9ff9e; background: linear-gradient(#e9ff9e 0%, #b6f01e 50%, #7cc000 100%); color: #12160a; text-shadow: none; }
