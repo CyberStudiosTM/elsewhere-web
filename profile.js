@@ -41,6 +41,9 @@ async function show() {
       countView: async () => { const { data: n, error } = await client.rpc('count_elsewhere_profile_view', { target_handle: handle }); if (error) throw error; return n },
       pageHref: slug => here(handle) + (slug === 'home' ? '' : '&p=' + encodeURIComponent(slug)),
       railButtons: [
+        ...(data.status === 'ok' && data.published ? [{
+          label: 'Journal', onClick: () => { location.href = `/app/?journal=${encodeURIComponent(handle)}` },
+        }] : []),
         { label: '✦ Get Elsewhere', primary: true, onClick: () => { location.href = 'messenger.html' } },
         { label: 'Find a profile', onClick: () => finder() },
       ],
