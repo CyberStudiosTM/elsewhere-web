@@ -8,6 +8,8 @@ const host = document.getElementById('profile')
 const handle = (new URLSearchParams(location.search).get('u') || '').replace(/^@/, '').trim().toLowerCase()
 const here = h => `profile.html?u=${encodeURIComponent(h)}`
 const hub = (tab = '') => `/app/community.html?people=${encodeURIComponent(handle)}${tab ? '&tab=' + tab : ''}`
+// Elsewhere Web keeps its sign-in under this key (localStorage with "Remember me", otherwise this tab).
+const signedIn = () => { try { return Boolean(localStorage.getItem('elsewhere-web-account') || sessionStorage.getItem('elsewhere-web-account')) } catch { return false } }
 const page = (new URLSearchParams(location.search).get('p') || 'home').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 30) || 'home'
 
 function finder(message = '') {
@@ -45,12 +47,14 @@ async function show() {
       countView: async () => { const { data: n, error } = await client.rpc('count_elsewhere_profile_view', { target_handle: handle }); if (error) throw error; return n },
       pageHref: slug => here(handle) + (slug === 'home' ? '' : '&p=' + encodeURIComponent(slug)),
       railButtons: [
+        // Home goes back to the feed (signed-out visitors are asked to sign in there).
+        { label: '🦋 Home feed', primary: signedIn(), onClick: () => { location.href = '/app/community.html?feed=' } },
         { label: 'Posts & Photos', onClick: () => { location.href = hub('posts') } },
         { label: 'Guestbook', onClick: () => { location.href = hub('guestbook') } },
         ...(data.status === 'ok' && data.published ? [{
           label: 'Journal', onClick: () => { location.href = `/app/?journal=${encodeURIComponent(handle)}` },
         }] : []),
-        { label: '✦ Get Elsewhere', primary: true, onClick: () => { location.href = 'messenger.html' } },
+        ...(signedIn() ? [] : [{ label: '✦ Get Elsewhere', primary: true, onClick: () => { location.href = 'messenger.html' } }]),
         { label: 'Find a profile', onClick: () => finder() },
       ],
     })
