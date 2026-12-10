@@ -1,6 +1,6 @@
 // Elsewhere profile on the web: ?u=handle. Uses the same renderer as Elsewhere Messenger.
 // Signed-out visitors only ever receive what the profile owner made public: the server decides.
-import { renderProfile } from './profile-render.js?v=17'
+import { renderProfile } from './profile-render.js?v=18'
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from '../elsewhere-accounts/config.js'
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm'
 
@@ -36,7 +36,8 @@ async function show() {
     if (!data || data.status === 'missing') { finder(`We couldn’t find @${handle}. It may be private or not published yet.`); return }
     // Until someone publishes their own design, their profile is the Elsewhere default look (in the Elsewhere hub).
     const d = data.doc && data.doc.design
-    const designed = Boolean(d && d.on && ((d.elements || []).length || (d.pages || []).some(pg => !pg.hidden && (pg.elements || []).length)))
+    const look = data.doc && data.doc.theme && data.doc.theme.look
+    const designed = Boolean(look) || Boolean(d && d.on && ((d.elements || []).length || (d.pages || []).some(pg => !pg.hidden && (pg.elements || []).length)))
     if (data.status !== 'ok' || !data.published || !designed) { location.replace(hub()); return }
     document.title = `${data.display_name || handle} · Elsewhere`
     renderProfile(host, data, {

@@ -4,14 +4,12 @@
 // studioPages, is plain data and is deployed next to it.
 // Everything the creator types is shown as text (never HTML), links must be https, and images must be
 // https or small data: images. Data arrives already filtered by the server for this viewer.
-import { STUDIO_PAGES } from './studioPages.js?v=17';
+import { STUDIO_PAGES } from './studioPages.js?v=18';
 // ---------- Visual Designer model ----------
 export const DESIGN_WIDTH = 960;
 export const MODULES = ['identity', 'about', 'interests', 'music', 'links', 'friends', 'bulletins', 'guestbook', 'counter', 'poll', 'webring'];
 export const ELEMENT_KINDS = ['heading', 'text', 'image', 'button', 'divider', 'shape', 'module', 'code', 'nav', 'widget'];
 /** Custom HTML/CSS/JS runs only here: a page on a separate origin, loaded in an opaque-origin sandbox. */
-// Stays on the old CyberStudios site on purpose: people's custom code must run on a different origin
-// from elsewhereos.online, where Elsewhere sign-ins live.
 export const CODE_SANDBOX_URL = 'https://cyberthreed.github.io/CyberStudios/elsewhere/sandbox.html';
 export const CODE_LIMIT = 60000;
 export const ANIMATIONS = ['none', 'float', 'pulse', 'wiggle', 'spin', 'glow'];
@@ -24,6 +22,11 @@ export const blankDesign = () => ({ on: false, height: 900, elements: [], pages:
 export const slugify = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30) || 'page';
 export const FONTS = ['Tahoma', 'Verdana', 'Trebuchet MS', 'Georgia', 'Courier New', 'Comic Sans MS', 'Segoe UI', 'Lucida Console', 'Arial'];
 export const PATTERNS = ['elsewhaero', 'none', 'stars', 'hearts', 'grid', 'dots', 'checker', 'stripes', 'sparkles', 'halftone', 'phosphor', 'steel', 'graveyard'];
+/** Starter looks: each is a class on the page (.ep-look-<id>) styled in profileRender.css. See src/profiles/starterLooks.ts. */
+export const LOOKS = ['classic-aero', 'y2k-ransom', 'myspace-angel', 'bubblegum-bloodbath', 'dead-signal', 'frutiger-dream', 'pastel-kawaii', 'scene-kid'];
+/** Display fonts the looks use (loaded only when a profile has a look). */
+export const LOOK_FONTS_URL = 'https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@500;700&family=Anton&family=Oswald:wght@700&family=PT+Serif:wght@700&family=Special+Elite&family=Bodoni+Moda:wght@900&family=Alfa+Slab+One&family=Great+Vibes&family=Nunito:wght@600;800&family=Creepster&family=VT323&family=Share+Tech+Mono&family=Fredoka:wght@500;700&family=Bungee&display=swap';
+export const usesLook = (doc) => Boolean(doc.theme.look);
 export const INTEREST_LABELS = ['General', 'Music', 'Movies', 'Television', 'Books', 'Games', 'Heroes'];
 export const LAYOUT_DEFAULTS = {
     classic: { bg: '#cfe6ff', panel: '#ffffff', ink: '#16233a', accent: '#ff5fa2', heading: '#3a7bd5', font: 'Verdana', pattern: 'stars' },
@@ -75,6 +78,7 @@ export function normalizeDoc(raw) {
             accent: color(t.accent, base.theme.accent), heading: color(t.heading, base.theme.heading),
             font: FONTS.includes(t.font) ? t.font : base.theme.font,
             pattern: PATTERNS.includes(t.pattern) ? t.pattern : base.theme.pattern,
+            ...(LOOKS.includes(t.look) ? { look: t.look } : {}),
         },
         headline: str(d.headline, 120), mood: str(d.mood, 60), status: str(d.status, 160), about: str(d.about, 5000),
         interests: Array.isArray(d.interests) ? d.interests.slice(0, 10).map(row => ({ label: str(row?.label, 30), value: str(row?.value, 600) })) : base.interests,
@@ -438,15 +442,41 @@ function rail(data, actions) {
     bar.append(tools);
     return bar;
 }
+function loadLookFonts() {
+    if (typeof document === 'undefined' || document.getElementById('ep-look-fonts'))
+        return;
+    document.head.append(h('link', { id: 'ep-look-fonts', rel: 'stylesheet', href: LOOK_FONTS_URL }));
+}
 function pageShell(doc, layout) {
-    const page = h('div', { class: `ep-page ep-layout-${layout} ep-pattern-${doc.theme.pattern}` });
+    if (doc.theme.look)
+        loadLookFonts();
+    const page = h('div', { class: `ep-page ep-layout-${layout} ep-pattern-${doc.theme.pattern}${doc.theme.look ? ' ep-look ep-look-' + doc.theme.look : ''}` });
     const vars = { '--ep-bg': doc.theme.bg, '--ep-panel': doc.theme.panel, '--ep-ink': doc.theme.ink, '--ep-accent': doc.theme.accent, '--ep-heading': doc.theme.heading, '--ep-font': `"${doc.theme.font}", Tahoma, sans-serif` };
     for (const [key, value] of Object.entries(vars))
         page.style.setProperty(key, value);
     return page;
 }
+/** Y2K Ransom look: the name as cut-out magazine letters (same letters every time for the same name). */
+const RANSOM_PAPERS = [['#e8101e', '#fff'], ['#111', '#ffe600'], ['#fff', '#111'], ['#ffe600', '#111'], ['#ff4fb0', '#fff'], ['#3ad0ff', '#111'], ['#9bff3a', '#111']];
+const RANSOM_FONTS = ['Anton', 'Archivo Black', 'PT Serif', 'Special Elite', 'Oswald', 'Bodoni Moda', 'Alfa Slab One'];
+function ransomName(name) {
+    const out = h('span', { class: 'ep-ransom', 'aria-label': name });
+    let seed = 7;
+    for (const ch of name) {
+        seed = (seed * 31 + ch.charCodeAt(0)) % 9973;
+        if (ch === ' ') {
+            out.append(h('i', { class: 'ep-rl-gap', 'aria-hidden': 'true' }));
+            continue;
+        }
+        const [bg, ink] = RANSOM_PAPERS[seed % RANSOM_PAPERS.length];
+        const letter = h('b', { class: 'ep-rl', 'aria-hidden': 'true' }, ch);
+        letter.style.cssText = `background:${bg};color:${ink};font-family:"${RANSOM_FONTS[(seed >> 3) % RANSOM_FONTS.length]}",Impact,sans-serif;transform:rotate(${(seed % 11) - 5}deg) translateY(${(seed % 7) - 3}px)`;
+        out.append(letter);
+    }
+    return out;
+}
 function identityBox(doc, data, name) {
-    return h('section', { class: 'ep-box ep-identity' }, avatarEl(doc.avatar, name, 'ep-avatar'), h('div', { class: 'ep-identity-text' }, h('h1', { class: 'ep-name' }, name), doc.headline ? h('p', { class: 'ep-headline' }, doc.headline) : null, doc.mood ? h('p', { class: 'ep-mood' }, h('b', {}, 'Mood: '), doc.mood) : null, doc.status ? h('p', { class: 'ep-status' }, h('b', {}, 'Status: '), doc.status) : null, h('p', { class: 'ep-handle' }, '@' + (data.handle || ''))));
+    return h('section', { class: 'ep-box ep-identity' }, avatarEl(doc.avatar, name, 'ep-avatar'), h('div', { class: 'ep-identity-text' }, h('h1', { class: 'ep-name' }, doc.theme.look === 'y2k-ransom' ? ransomName(name) : name), doc.headline ? h('p', { class: 'ep-headline' }, doc.headline) : null, doc.mood ? h('p', { class: 'ep-mood' }, h('b', {}, 'Mood: '), doc.mood) : null, doc.status ? h('p', { class: 'ep-status' }, h('b', {}, 'Status: '), doc.status) : null, h('p', { class: 'ep-handle' }, '@' + (data.handle || ''))));
 }
 function moduleBox(module, doc, data, actions) {
     const name = data.display_name || data.handle || '';
@@ -691,7 +721,7 @@ export function normalizePagePackage(raw) {
         const id = str(q.id, 16), data = typeof q.data === 'string' ? q.data : '';
         if (!ASSET_ID.test(id) || pictures.some(x => x.id === id))
             continue;
-        if (!/^data:image\/(png|jpeg|gif|webp);base64,[a-z0-9+/=]+$/i.test(data) || data.length > 4300000)
+        if (!/^data:image\/(png|jpeg|gif|webp);base64,[a-z0-9+/=]+$/i.test(data) || data.length > 4_300_000)
             continue;
         pictures.push({ id, name: str(q.name, 60) || 'picture', data, w: num(q.w, 1, 8000, 0), h: num(q.h, 1, 8000, 0) });
     }
