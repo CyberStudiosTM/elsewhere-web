@@ -7,6 +7,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 const host = document.getElementById('profile')
 const handle = (new URLSearchParams(location.search).get('u') || '').replace(/^@/, '').trim().toLowerCase()
 const here = h => `profile.html?u=${encodeURIComponent(h)}`
+const hub = (tab = '') => `/app/community.html?people=${encodeURIComponent(handle)}${tab ? '&tab=' + tab : ''}`
 const page = (new URLSearchParams(location.search).get('p') || 'home').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 30) || 'home'
 
 function finder(message = '') {
@@ -31,7 +32,10 @@ async function show() {
     const { data, error } = await client.rpc('get_elsewhere_profile', { target_handle: handle })
     if (error) throw error
     if (!data || data.status === 'missing') { finder(`We couldn’t find @${handle}. It may be private or not published yet.`); return }
-    if (data.status === 'ok' && !data.published) { finder(`@${handle} hasn’t published their profile yet.`); return }
+    // Until someone publishes their own design, their profile is the Elsewhere default look (in the Elsewhere hub).
+    const d = data.doc && data.doc.design
+    const designed = Boolean(d && d.on && ((d.elements || []).length || (d.pages || []).some(pg => !pg.hidden && (pg.elements || []).length)))
+    if (data.status !== 'ok' || !data.published || !designed) { location.replace(hub()); return }
     document.title = `${data.display_name || handle} · Elsewhere`
     renderProfile(host, data, {
       profileHref: here,
@@ -41,6 +45,8 @@ async function show() {
       countView: async () => { const { data: n, error } = await client.rpc('count_elsewhere_profile_view', { target_handle: handle }); if (error) throw error; return n },
       pageHref: slug => here(handle) + (slug === 'home' ? '' : '&p=' + encodeURIComponent(slug)),
       railButtons: [
+        { label: 'Posts & Photos', onClick: () => { location.href = hub('posts') } },
+        { label: 'Guestbook', onClick: () => { location.href = hub('guestbook') } },
         ...(data.status === 'ok' && data.published ? [{
           label: 'Journal', onClick: () => { location.href = `/app/?journal=${encodeURIComponent(handle)}` },
         }] : []),
