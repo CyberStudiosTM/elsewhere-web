@@ -33,7 +33,12 @@ async function show() {
     const client = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: false } })
     const { data, error } = await client.rpc('get_elsewhere_profile', { target_handle: handle })
     if (error) throw error
-    if (!data || data.status === 'missing') { finder(`We couldn’t find @${handle}. It may be private or not published yet.`); return }
+    if (!data || data.status === 'missing') {
+      // They may have changed their @handle: old links forward to the new one for 30 days.
+      const { data: current } = await client.rpc('resolve_elsewhere_handle', { old_handle: handle })
+      if (current && current !== handle) { location.replace(here(current)); return }
+      finder(`We couldn’t find @${handle}. It may be private or not published yet.`); return
+    }
     // Until someone publishes their own design, their profile is the Elsewhere default look (in the Elsewhere hub).
     const d = data.doc && data.doc.design
     const look = data.doc && data.doc.theme && data.doc.theme.look
